@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: traffic-signal-system
+    env: python
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120
+    plan: free
+    envVars:
+      - key: AMAP_WEBSERVICE_KEY
+        sync: false
+      - key: AMAP_JSAPI_KEY
+        sync: false
+      - key: AMAP_SECURITY_CODE
+        sync: false
